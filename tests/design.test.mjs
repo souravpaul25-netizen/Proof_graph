@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const source=fs.readFileSync(new URL('../dist/design.js',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('../web/design.js',import.meta.url),'utf8');
 function setup({systemReduced=false,saved=false,blockedStorage=false}={}){
  const attrs={},store={},listeners={},media={matches:systemReduced,addEventListener:(name,fn)=>{media.onchange=fn}};
  let focused=0;

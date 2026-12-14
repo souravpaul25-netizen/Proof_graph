@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const source=['evaluation.js','arcade.js','coach.js','coach-patterns.js','design.js','projects.js','app.js'].map(file=>fs.readFileSync(new URL('../dist/'+file,import.meta.url),'utf8')).join('\n');
+const source=['evaluation.js','arcade.js','coach.js','coach-patterns.js','design.js','projects.js','ranked.js','app.js'].map(file=>fs.readFileSync(new URL('../web/'+file,import.meta.url),'utf8')).join('\n');
 function setup(saved=null){
  const listeners={},store={},elements=new Map([['#app',{innerHTML:''}],['#modal-root',{innerHTML:''}]]);
  const context=vm.createContext({console,URL,Blob,FormData,Date,Math,JSON,crypto:{randomUUID:()=> 'test-id'},localStorage:{getItem:()=>saved,setItem:(key,value)=>{store[key]=value}},document:{querySelector:s=>elements.get(s)||null,querySelectorAll:()=>[],addEventListener:(name,fn)=>{(listeners[name]??=[]).push(fn)},body:{classList:{add(){},remove(){}}}},window:{scrollTo(){},addEventListener(){},removeEventListener(){}},setTimeout,clearTimeout,setInterval,clearInterval,self:{}});

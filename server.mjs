@@ -3,13 +3,16 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createCoachApi } from './server/coach-api.mjs';
-const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'dist');
+import { localRanked } from './server/local-ranked.mjs';
+const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'web');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json'};
 export function createProofGraphServer(options={}){
 const coachApi=createCoachApi(options);
+const preview=localRanked();
 return http.createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
+  if(url.pathname==='/api/ranked')return await preview(req,res);
   if(await coachApi(req,res,url.pathname))return;
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end('Method not allowed');return;}
   const name=decodeURIComponent(url.pathname)==='/'?'index.html':decodeURIComponent(url.pathname).replace(/^\/+/, '');

@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { Readable } from 'node:stream';
 import { createCoachApi, sanitizeCoachSummary } from '../server/coach-api.mjs';
 
-const source=['evaluation.js','arcade.js','coach.js','coach-patterns.js','design.js','projects.js','app.js'].map(file=>fs.readFileSync(new URL('../dist/'+file,import.meta.url),'utf8')).join('\n');
+const source=['evaluation.js','arcade.js','coach.js','coach-patterns.js','design.js','projects.js','ranked.js','app.js'].map(file=>fs.readFileSync(new URL('../web/'+file,import.meta.url),'utf8')).join('\n');
 function setup(){const listeners={},elements=new Map([['#app',{innerHTML:''}],['#modal-root',{innerHTML:''}]]);const context=vm.createContext({console,URL,Blob,FormData,Date,Math,JSON,crypto:{randomUUID:()=> 'qa'},localStorage:{getItem:()=>null,setItem:()=>{}},document:{querySelector:s=>elements.get(s)||null,querySelectorAll:()=>[],addEventListener:(name,fn)=>{(listeners[name]??=[]).push(fn)},body:{classList:{add(){},remove(){}}}},window:{scrollTo(){},addEventListener(){},removeEventListener(){}},setTimeout,clearTimeout,setInterval,clearInterval,self:{}});vm.runInContext(source,context);return {run:code=>vm.runInContext(code,context),elements,context,emit:(name,target)=>{for(const fn of listeners[name]||[])fn({target});}};}
 function apiRequest(data={},overrides={}){const req=Readable.from([JSON.stringify(data)]);req.method=overrides.method||'POST';req.headers={host:'127.0.0.1:3000',origin:'http://127.0.0.1:3000','content-type':'application/json',...overrides.headers};return req;}
 function responseRecorder(){return {status:0,headers:{},payload:null,writeHead(status,headers){this.status=status;this.headers=headers},end(text){this.payload=JSON.parse(text)}};}

@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const index=fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
+const index=fs.readFileSync(new URL('../web/index.html',import.meta.url),'utf8');
 const sources=[...index.matchAll(/<script src="([^"]+)"/g)].map(([,name])=>
-  fs.readFileSync(new URL('../dist/'+name,import.meta.url),'utf8'));
+  fs.readFileSync(new URL('../web/'+name,import.meta.url),'utf8'));
 
 function appWithProjects(projects) {
   const elements={'#app':{},'#modal-root':{}};

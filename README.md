@@ -2,9 +2,17 @@
 
 An interactive hackathon website based on **Proof Over Pedigree: A Skill-First Hiring System for India's Overlooked Graduates**.
 
-Version 1.6 adds GitHub projects to the candidate proof card. Version 1.5 refreshed the dashboard, evaluations, games, and ProofGuide with a forest-green navigation, warm surfaces, readable typography, original game illustrations, and reduced-motion-aware animation. The coding sprint, nine puzzle and partner games, rankings, and personal guidance remain available.
+Version 1.7 adds a daily ranked assessment. Version 1.6 adds GitHub projects to the candidate proof card. Version 1.5 refreshed the dashboard, evaluations, games, and ProofGuide with a forest-green navigation, warm surfaces, readable typography, original game illustrations, and reduced-motion-aware animation. The coding sprint, nine puzzle and partner games, rankings, and personal guidance remain available.
 
-Run locally with Node.js: `node server.mjs`, then open http://127.0.0.1:3000. No dependencies or API keys are required. Deploy the `dist` directory to static hosting.
+Run locally with Node.js 24 using `node server.mjs` and open http://127.0.0.1:3000. No dependencies or API keys are required for local practice or the ranked preview.
+
+## Daily ranked assessment
+
+Open Candidate → Ranked assessment. The hosted worker reads the signed-in visitor ID supplied by Sites. It uses a D1 database to store one attempt per account per India calendar day. The six-minute assessment covers patterns, planning, code tracing, deduction, data reasoning and loop boundaries. New attempts close six minutes before midnight IST. Tied scores share a position among finished and expired attempts. A private site with one participant will show a rank of 1 of 1.
+
+The server stores the site-specific visitor ID, day, deadline, progress, correct count and current challenge with a one-use token. It never returns the answer key, future questions or other visitors' IDs. Each submission must match the current account, token, step and deadline in one conditional database update. Reload the page and return to Ranked assessment to resume. Local practice results, code, project links and coaching data are excluded. The app does not monitor cameras, screens or clipboard activity. Results cannot establish who was at the keyboard or rule out outside help, automated solving or multiple accounts.
+
+Run `node scripts/build-site.mjs` to generate the standalone practice file and worker bundle with public assets, hosting manifest and SQL migrations. Deploy the worker only behind the trusted Sites authentication boundary with DB bound. Never expose the build directory as static files. The local server uses one shared in-memory preview identity and resets on restart. Downloaded HTML supports practice only.
 
 ## Working prototype flows
 
@@ -61,11 +69,11 @@ The new library has its own saved progress, result cards, JSON export, and per-g
 
 ## Checks and standalone build
 
-Run `node --test tests/app.test.mjs tests/arcade.test.mjs tests/coach.test.mjs tests/design.test.mjs tests/projects.test.mjs` for 67 automated checks. Checks cover the original coding and puzzle flow, all six additional games, private-turn views, hand-offs, shared scoring, game completion, saved progress, ties, input validation, HTML escaping, coaching evidence, input sanitization, API errors, consent, origin checks, and server-only keys. AI API tests use a mock provider; no paid live inference is performed. Run `node scripts/build-standalone.mjs` to rebuild the dependency-free `ProofGraph.html`. Open that file directly in a browser, or serve `dist` with `node server.mjs`.
+Run `node --test tests/*.test.mjs` for all checks, including the ranked assessment and concurrency tests. Checks cover the original coding and puzzle flow, all six additional games, private-turn views, hand-offs, shared scoring, game completion, saved progress, ties, input validation, HTML escaping, coaching evidence, input sanitization, API errors, consent, origin checks, and server-only keys. AI API tests use a mock provider; no paid live inference is performed. Run `node scripts/build-standalone.mjs` to rebuild the dependency-free `ProofGraph.html`. Open that file directly in a browser, or serve `web` with `node server.mjs`.
 
 ## Design and motion
 
-The design layer (`dist/design.css` and `dist/design.js`) adds a dark green sidebar, warm neutral canvas, stronger text contrast, clearer cards and forms, original CSS game covers, and a decorative proof-card illustration. The illustrations are hidden from assistive technology and do not reveal active puzzle data. Reading text uses 16px sizes, regular controls use 14px, and secondary metadata uses 12px. Layouts adapt for narrow screens, including a collapsible navigation and a single-column game library.
+The design layer (`web/design.css` and `web/design.js`) adds a dark green sidebar, warm neutral canvas, stronger text contrast, clearer cards and forms, original CSS game covers, and a decorative proof-card illustration. The illustrations are hidden from assistive technology and do not reveal active puzzle data. Reading text uses 16px sizes, regular controls use 14px, and secondary metadata uses 12px. Layouts adapt for narrow screens, including a collapsible navigation and a single-column game library.
 
 Page headings, dashboard statistics, game cards, and charts enter briefly on route changes. Decorative hero movement settles after one cycle; it does not loop continuously. Hover feedback, modal transitions, and completed-result reveals provide interaction feedback. A repeated render on the same game route does not replay the page entrance or alter gameplay, timing, scores, or ranks.
 
@@ -73,7 +81,7 @@ The header Motion control reduces animations and saves that preference separatel
 
 ## ProofGuide practice coach
 
-Open **My AI coach** in the candidate navigation or **Practice coach** from the recruiter navigation. This opens the candidate's own guidance view. The static prototype does not provide account authorization; browser modes are UI views.
+Open **My AI coach** in the candidate navigation or **Practice coach** from the recruiter navigation. This opens the candidate's own guidance view. Workspace modes are demonstration views.
 
 The coach immediately reviews completed personal results and shows observed mistakes, retained attempt counts, a practice focus, and a suggested next exercise. Chat prompts explain individual results, identify strong task outcomes, compare repeat attempts, and offer pair guidance. A saved practice goal distinguishes a self-reported practice log from a newer completed assessment. Export creates a guidance JSON file. Local coaching never changes scores, ranks, or recruiter decisions.
 
@@ -107,7 +115,7 @@ API implementation reference: [OpenAI Responses API](https://developers.openai.c
 
 All seeded people and institutions are fictional. Seed scores are illustrative and use correctness 35%, debugging 20%, testing 20%, reasoning 15%, and code quality 10%. The candidate practice runner reports only objective correctness; all other competencies explicitly require human review. Submitted practice cards are kept separate from seeded candidate profiles.
 
-This is a static, browser-local prototype, not a production recruitment system. It has no account authentication, shared database, external integrations, or secure identity API. Fictional identity data is in the client source; the UI gate demonstrates the review order and is not an authorization boundary. A production system must store real identity records server-side and exclude them from the blind API until authorized reveal after shortlist.
+The recruiter and practice views remain browser-local prototypes. Fictional identity data is in the client source; the UI gate demonstrates the review order and is not an authorization boundary. A production system must store real identity records server-side and exclude them from the blind API until authorized reveal after shortlist.
 
 Code checks run in an opaque-origin sandboxed iframe with a network-denying CSP and a two-second timeout. This is only a practice runner; production assessment requires a hardened isolated execution service, resource limits, authenticated submissions, and server-controlled test fixtures. Browser-local results and logs can be edited by the user and must not be treated as verified credentials or a tamper-resistant audit trail.
 
