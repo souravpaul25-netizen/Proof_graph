@@ -1,0 +1,37 @@
+.github-projects{margin:0 0 24px;overflow-wrap:anywhere}
+.project-heading,.repo-entry,.repo-note{display:flex;align-items:center;gap:16px;padding:24px 26px}
+.project-heading{background:linear-gradient(110deg,#f0f5e6,#fffefa 78%)}
+.repo-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;background:#204933;color:#e6efc9;border-radius:14px}
+.repo-icon svg{width:26px;height:26px}
+.project-heading h2,.repo-entry h3{margin:0;color:#234633;font:700 1.25rem/1.4 'Manrope','Segoe UI',sans-serif;letter-spacing:-.4px}
+.project-heading p,.repo-entry p{margin:5px 0 0;line-height:1.65;color:#53644b}
+.project-heading .button{margin-left:auto;flex-shrink:0}
+.repo-entry{border-top:1px solid var(--line);align-items:flex-start}
+.repo-entry h3{font-size:1.125rem}
+.repo-content{flex:1;min-width:0}
+.repo-content p{white-space:pre-wrap;margin-top:10px}
+.repo-link,.repo-actions,.project-export button{display:inline-flex;align-items:center;gap:9px}
+.repo-link{margin-top:6px;color:#246347;font-size:.9375rem;max-width:100%;line-height:1.6}
+.repo-link>span:first-of-type{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#88ab90}
+.repo-link:hover,.repo-link:focus-visible{color:var(--orange-dark)}
+.repo-link svg,.repo-note svg,.project-export svg{width:17px;height:17px}
+.repo-actions{gap:18px;flex:none}
+.repo-actions .text-link{min-height:42px}
+.repo-note{font-size:.8125rem;color:#55674e;gap:10px;line-height:1.65;border-top:1px solid var(--line);padding-block:15px;align-items:flex-start}
+.repo-note svg{margin-top:2px}
+#project-form label span,.repo-hint{font-size:.875rem;font-weight:400;color:#586d51}
+#project-form .form-field:last-of-type{margin-bottom:12px}
+.repo-hint{margin:0;line-height:1.6}
+.repo-error:not(:empty){margin-top:8px;color:#99381e;font-size:.875rem;line-height:1.6;overflow-wrap:anywhere}
+#repo-url[aria-invalid=true]{border-color:#b94f32}
+.project-export{text-align:right;margin:14px 0 24px}
+@media(max-width:680px){
+ .project-heading{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 12px}
+ .project-heading,.repo-entry{padding:20px}
+ .project-heading .button{grid-column:1/-1;width:100%}
+ .repo-entry{flex-direction:column;gap:12px}
+ .repo-content{width:100%}
+ .repo-note{padding:14px 20px}
+ .repo-icon{width:40px;height:40px;border-radius:11px}
+ .repo-icon svg{width:22px;height:22px}
+}

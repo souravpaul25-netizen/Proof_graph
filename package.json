@@ -1,0 +1,13 @@
+{
+  "name": "proofgraph",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Proof Over Pedigree — interactive skill-first hiring prototype",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check dist/app.js && node --check dist/evaluation.js && node --check dist/arcade.js && node --check dist/coach.js && node --check dist/coach-patterns.js && node --check dist/design.js && node --check dist/projects.js && node --check server/coach-api.mjs && node --check server.mjs",
+    "test": "node --test tests/app.test.mjs tests/arcade.test.mjs tests/coach.test.mjs tests/design.test.mjs tests/projects.test.mjs",
+    "build": "node scripts/build-standalone.mjs"
+  }
+}
