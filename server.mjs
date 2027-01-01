@@ -23,7 +23,10 @@ return http.createServer(async(req,res)=>{
  }catch{res.writeHead(404);res.end('Not found');}
 });
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const server=createProofGraphServer();
- server.listen(Number(process.env.PORT||3000),'127.0.0.1',()=>console.log(`Local: http://127.0.0.1:${server.address().port}`));
+const server = createProofGraphServer();
+export default server;
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  server.listen(Number(process.env.PORT || 3000), '127.0.0.1', () =>
+    console.log(`Local: http://127.0.0.1:${server.address().port}`));
 }
